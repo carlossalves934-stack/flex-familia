@@ -1,5 +1,6 @@
 import { capa, destaques, porId, rotuloCategoria } from '../data/videos';
-import { combina } from '../lib/filtros';
+import { TODAS, combinaFiltros, type Filtros } from '../lib/filtros';
+import { ENDERECO_LEAD, enviarLead, validarLead, type Lead } from '../lib/lead';
 import { carregarYouTube, HOST_PRIVADO, type YTPlayer } from '../lib/youtube';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -58,19 +59,104 @@ function iniciarPlayer() {
 
 function iniciarFiltros() {
   const filtros = $('filtros');
+  const idades = $('filtros-idade');
   if (!filtros) return;
-  filtros.addEventListener('click', e => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.filtro');
-    if (!b) return;
-    filtros.querySelectorAll('.filtro').forEach(f => f.setAttribute('aria-pressed', String(f === b)));
+  const atual: Filtros = { necessidade: TODAS, idade: TODAS };
+
+  const aplicar = () => {
+    filtros.querySelectorAll<HTMLElement>('.filtro').forEach(f => f.setAttribute('aria-pressed', String(f.dataset.obj === atual.necessidade)));
+    idades?.querySelectorAll<HTMLElement>('.filtro').forEach(f => f.setAttribute('aria-pressed', String(f.dataset.idade === atual.idade)));
     let n = 0;
     document.querySelectorAll<HTMLElement>('#grade-historias .card').forEach(c => {
-      const mostra = combina(c.dataset.obj!.split('|'), b.dataset.obj!);
+      const mostra = combinaFiltros({ objetivos: c.dataset.obj!.split('|'), idades: (c.dataset.idades || '').split('|') }, atual);
       c.classList.toggle('some', !mostra);
       if (mostra) n++;
     });
     $('vazio')!.classList.toggle('oculto', n > 0);
+  };
+
+  filtros.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.filtro');
+    if (b) { atual.necessidade = b.dataset.obj!; aplicar(); }
   });
+  idades?.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.filtro');
+    if (b) { atual.idade = b.dataset.idade!; aplicar(); }
+  });
+  $('limpar-filtros')?.addEventListener('click', () => { atual.necessidade = TODAS; atual.idade = TODAS; aplicar(); });
+  // Cards de necessidade: escolhem o filtro e levam até as histórias.
+  document.querySelectorAll<HTMLAnchorElement>('[data-necessidade]').forEach(a => a.addEventListener('click', () => {
+    atual.necessidade = a.dataset.necessidade!;
+    aplicar();
+  }));
+}
+
+function iniciarGuia() {
+  // Aviso do topo: some depois de fechado (lembrado no aparelho).
+  const barra = $('barra-guia');
+  const CHAVE = 'flex-familia-aviso-guia-fechado';
+  try { if (localStorage.getItem(CHAVE)) barra?.remove(); } catch { /* sem armazenamento */ }
+  $('barra-guia-fechar')?.addEventListener('click', () => {
+    barra?.remove();
+    try { localStorage.setItem(CHAVE, '1'); } catch { /* sem armazenamento */ }
+  });
+
+  document.querySelectorAll<HTMLFormElement>('.form-guia').forEach(form => {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const dados = new FormData(form);
+      const lead: Lead = {
+        email: String(dados.get('email') || ''),
+        idade: String(dados.get('idade') || ''),
+        perfil: String(dados.get('perfil') || ''),
+        novidades: dados.get('novidades') === 'on',
+      };
+      const { ok, erros } = validarLead(lead);
+      form.querySelectorAll<HTMLElement>('[data-erro]').forEach(el => {
+        const msg = erros[el.dataset.erro as keyof typeof erros] || '';
+        el.textContent = msg;
+        el.closest('.campo')?.classList.toggle('com-erro', !!msg);
+      });
+      if (!ok) {
+        form.querySelector<HTMLElement>('.com-erro input')?.focus();
+        return;
+      }
+      const botao = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      botao.disabled = true;
+      await enviarLead(lead, ENDERECO_LEAD, (url, opcoes) => fetch(url, opcoes));
+      // Com ou sem serviço configurado, quem pediu recebe o guia na hora.
+      const link = document.createElement('a');
+      link.href = form.dataset.pdf!;
+      link.download = '';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      form.classList.add('oculto');
+      const pronto = form.parentElement!.querySelector<HTMLElement>('.guia-pronto')!;
+      pronto.classList.remove('oculto');
+      pronto.focus();
+    });
+  });
+}
+
+function iniciarMascote() {
+  const m = $('mascote');
+  if (!m) return;
+  // O balão aparece um pouco depois de a família começar a rolar a página.
+  const mostrar = () => { if (scrollY > 500) { m.classList.add('fala'); removeEventListener('scroll', mostrar); setTimeout(() => m.classList.remove('fala'), 6000); } };
+  addEventListener('scroll', mostrar, { passive: true });
+}
+
+function iniciarRevelar() {
+  const itens = [...document.querySelectorAll<HTMLElement>('.revela')];
+  if (!itens.length || reduzido() || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(entradas => {
+    for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  // Só esconde o que está abaixo da dobra; o que já está na tela fica como está.
+  for (const el of itens) {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('espera'); obs.observe(el); }
+  }
 }
 
 function iniciarAbertura() {
@@ -131,6 +217,9 @@ function iniciarMenu() {
 export function iniciarSite() {
   iniciarPlayer();
   iniciarFiltros();
+  iniciarGuia();
+  iniciarMascote();
+  iniciarRevelar();
   iniciarAbertura();
   iniciarMenu();
 }

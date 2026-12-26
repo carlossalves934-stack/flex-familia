@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
+import CardVideo from '../components/CardVideo.astro';
+import PlayerSobreposto from '../components/PlayerSobreposto.astro';
+import Rodape from '../components/Rodape.astro';
+import FormGuia from '../components/FormGuia.astro';
+import Mascote from '../components/Mascote.astro';
+import { SEQUENCIAS, minutosTotais, historias, faixaIdades, CANAL_INSCREVER } from '../data/videos';
+import { PROFESSORA } from '../data/professora';
+import '../styles/site.css';
+
+const anos = faixaIdades(historias);
+const VANTAGENS = [
+  { t: 'Sem material', d: 'Basta espaço para a turma ficar de pé e uma tela para projetar o vídeo.' },
+  { t: 'Cabe na rotina', d: 'Vídeos de 3 a 9 minutos para a entrada, a volta do recreio ou o fim do dia.' },
+  { t: 'A história segura a atenção', d: 'As crianças acompanham a narrativa e fazem os movimentos sem perceber que é exercício.' },
+  { t: `Pensado para ${anos.min} a ${anos.max} anos`, d: 'Movimentos simples, sem competição, que cada criança faz no próprio ritmo.' },
+];
+---
+<Base titulo="Para professores · Flex Família" descricao={`Alongamento com histórias para a sala de aula: sequências prontas para Educação Infantil e anos iniciais, de ${anos.min} a ${anos.max} anos. Guia grátis para imprimir.`} fontes="family=Caveat:wght@600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700">
+  <Menu guia="#guia-prof" atual="professores" />
+  <main>
+    <section class="prof-abertura">
+      <div class="envolve prof-abertura-grade">
+        <div class="revela">
+          <span class="olho">Para professores</span>
+          <h1>Alongamento com histórias <em>na sala de aula</em></h1>
+          <p class="lead">Coloque o vídeo, a {PROFESSORA.nome} conta a história e a turma toda se movimenta junto. Uma pausa ativa pronta, de poucos minutos, que acalma ou desperta a turma.</p>
+          <div class="acoes">
+            <a class="bt bt-primario bt-grande" href="#sequencias">Ver as sequências prontas</a>
+          </div>
+        </div>
+        <ul class="vantagens">
+          {VANTAGENS.map((v, i) => <li class="revela" style={`--atraso:${i * 80}ms`}><b>{v.t}</b><span>{v.d}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="sequencias">
+      <div class="envolve">
+        <div class="cabeca revela">
+          <div>
+            <span class="olho">Sequências prontas</span>
+            <h2>Escolha pelo tempo que você tem</h2>
+            <p class="lead">Coloque os vídeos em sequência, um depois do outro. O tempo total já está somado.</p>
+          </div>
+        </div>
+        <div class="sequencias">
+          {SEQUENCIAS.map((s, i) => (
+            <article class="sequencia revela" style={`--atraso:${i * 90}ms`}>
+              <header>
+                <span class="seq-tempo"><b>{minutosTotais(s.videos)}</b> min</span>
+                <div><h3>{s.nome}</h3><p>{s.quando}</p></div>
+              </header>
+              <div class="seq-videos">{s.videos.map(v => <CardVideo video={v} />)}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="secao papel">
+      <div class="envolve como">
+        <div class="revela">
+          <span class="olho">Como usar com a turma</span>
+          <h2>Três passos, sem preparação</h2>
+        </div>
+        <ol class="passos">
+          <li class="revela"><b>Abra espaço</b><span>Afaste as cadeiras ou leve a turma para o pátio. Cada criança precisa de um braço de distância.</span></li>
+          <li class="revela" style="--atraso:90ms"><b>Projete o vídeo</b><span>Use a tela cheia do vídeo aqui no site ou direto no YouTube, com o som alto o bastante para a história.</span></li>
+          <li class="revela" style="--atraso:180ms"><b>Faça junto</b><span>As crianças imitam quem está na frente. Se você fizer, elas fazem também. Ninguém precisa forçar.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <FormGuia perfil="professor" id="guia-prof" />
+
+    <section class="secao">
+      <div class="envolve prof-fim revela">
+        <h2>Novas histórias chegam primeiro no canal</h2>
+        <a class="bt bt-primario" href={CANAL_INSCREVER} target="_blank" rel="noopener">Inscreva-se no canal</a>
+      </div>
+    </section>
+  </main>
+  <Rodape guia="#guia-prof" />
+  <PlayerSobreposto />
+  <Mascote />
+  <script>
+    import { iniciarSite } from '../scripts/site';
+    iniciarSite();
+  </script>
+</Base>

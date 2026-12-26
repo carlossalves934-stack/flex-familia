@@ -1,0 +1,13 @@
+---
+import { GUIA_TITULO } from '../lib/lead';
+interface Props { href?: string }
+const { href = '/#guia' } = Astro.props;
+---
+<div class="barra-guia" id="barra-guia">
+  <div class="envolve">
+    <span class="presente" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+    <p><b>Grátis:</b> guia<span class="so-largo"> para imprimir</span> com {GUIA_TITULO}<span class="so-largo">.</span></p>
+    <a href={href} data-guia="topo">Quero o guia</a>
+    <button class="x" id="barra-guia-fechar" aria-label="Fechar aviso do guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+---
+import { CANAL_INSCREVER } from '../data/videos';
+import { PROFESSORA } from '../data/professora';
+---
+<section class="secao" id="professora" aria-labelledby="prof-titulo">
+  <div class="envolve fundadora">
+    <div class="foto revela">
+      <img src={PROFESSORA.foto} alt={`${PROFESSORA.nome}, a professora do Flex Família, alongando num tapete azul, ao ar livre`} loading="lazy" />
+      <span class="foto-nome"><b>{PROFESSORA.nome}</b>{PROFESSORA.papel}</span>
+    </div>
+    <div class="revela" style="--atraso:120ms">
+      <span class="olho">Quem conduz as histórias</span>
+      <h2 id="prof-titulo">Oi, eu sou a {PROFESSORA.nome}</h2>
+      <ul class="credenciais">
+        {PROFESSORA.credenciais.map(c => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{c}</li>)}
+      </ul>
+      <figure class="bilhete">
+        <blockquote>{PROFESSORA.bilhete.map(p => <p>{p}</p>)}</blockquote>
+        <figcaption><span class="assinatura">{PROFESSORA.assinatura}</span><span class="assin-papel">{PROFESSORA.papel}</span></figcaption>
+      </figure>
+      <div class="inscrever">
+        <a class="bt bt-primario" href={CANAL_INSCREVER} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#b5543a"/></svg>Inscreva-se no canal</a>
+        <small>Novas histórias chegam primeiro no YouTube.</small>
+      </div>
+    </div>
+  </div>
+</section>

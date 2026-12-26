@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "guia": "node scripts/gerar-guia.mjs"
   },
   "dependencies": {
     "astro": "^7.3.5",

@@ -126,3 +126,8 @@ test('trocar de história antes do player ficar pronto toca a história nova', a
   expect(carregou[0]).not.toBe('load:' + primeiro);
   expect(erros).toEqual([]);
 });
+
+test('o mascote Bento acompanha a criança no livro', async ({ page }) => {
+  await page.goto('/crianca');
+  await expect(page.locator('.barra .mascote-kids svg')).toBeVisible();
+});

@@ -4,18 +4,28 @@ import Menu from '../components/Menu.astro';
 import CardVideo from '../components/CardVideo.astro';
 import PlayerSobreposto from '../components/PlayerSobreposto.astro';
 import Rodape from '../components/Rodape.astro';
-import { historias, desafios, adultos, destaques, capa, faixaMinutos, CANAL_INSCREVER, pendentesDeRevisao } from '../data/videos';
+import Necessidades from '../components/Necessidades.astro';
+import FormGuia from '../components/FormGuia.astro';
+import Fundadora from '../components/Fundadora.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Mascote from '../components/Mascote.astro';
+import { historias, desafios, adultos, destaques, capa, faixaMinutos, faixaIdades, IDADES, rotuloIdade, pendentesDeRevisao } from '../data/videos';
+import { PROFESSORA } from '../data/professora';
 import { listarObjetivos, TODAS } from '../lib/filtros';
 import '../styles/site.css';
 
 const faixa = faixaMinutos(historias);
+const anos = faixaIdades(historias);
 const objetivos = listarObjetivos(historias);
 const pendentes = pendentesDeRevisao();
 if (import.meta.env.PROD && pendentes.length) {
   console.warn(`[revisão] ${pendentes.length} vídeos com textos ainda não revisados pela professora: ${pendentes.map(v => v.slug).join(', ')}`);
 }
+if (import.meta.env.PROD && !PROFESSORA.revisado) {
+  console.warn('[revisão] bloco da fundadora (src/data/professora.ts) ainda não revisado pela Nathalia');
+}
 ---
-<Base titulo="Flex Família" descricao="Alongamento infantil com histórias: vídeos curtos guiados pela professora do canal Flex Família, para crianças de 3 a 6 anos." fontes="family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700">
+<Base titulo="Flex Família" descricao={`Alongamento infantil com histórias: vídeos curtos com a professora Nathalia, do canal Flex Família, para crianças de ${anos.min} a ${anos.max} anos. Guia grátis para imprimir.`} fontes="family=Caveat:wght@600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700">
   <Menu />
   <main id="topo">
     <section class="abertura" aria-label="Apresentação">
@@ -26,14 +36,13 @@ if (import.meta.env.PROD && pendentes.length) {
       <div class="veu"></div>
       <div class="envolve">
         <div class="conteudo">
-          <span class="olho">Canal Flex Família · alongamento infantil</span>
-          <h1>Alongamento infantil <em>com histórias</em></h1>
-          <p>Vídeos curtos em que a criança se alonga enquanto escuta uma história contada pela professora. Para fazer em casa, sem equipamento e sem cadastro.</p>
+          <span class="olho">Para mães e pais de crianças de {anos.min} a {anos.max} anos</span>
+          <h1>Seu filho se alonga <em>ouvindo uma história</em></h1>
+          <p>Em poucos minutos, a professora {PROFESSORA.nome} conta a história e seu filho faz os movimentos junto. Para acalmar, gastar energia ou preparar a hora de dormir.</p>
           <div class="acoes">
-            <a class="bt bt-primario" href="#historias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Ver as histórias</a>
-            <a class="bt bt-vazado" href="/crianca">Abrir o Modo Criança</a>
+            <a class="bt bt-primario bt-grande" href="#necessidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Escolher uma história</a>
           </div>
-          <div class="chips"><span>Equilíbrio</span><span>Calma</span><span>Postura</span><span>Imaginação</span><span>3 a 6 anos</span></div>
+          <p class="garantias"><span>Grátis</span><span>Sem cadastro</span><span>{faixa.min} a {faixa.max} minutos</span></p>
         </div>
       </div>
       <button class="agora" id="agora" aria-label="Assistir o vídeo em destaque">
@@ -47,31 +56,41 @@ if (import.meta.env.PROD && pendentes.length) {
       <div class="envolve">
         <div><b>{historias.length}</b><span>histórias para alongar</span></div>
         <div><b>{faixa.min}–{faixa.max} min</b><span>cabem em qualquer rotina</span></div>
-        <div><b>3 a 6</b><span>anos, com adulto por perto</span></div>
-        <div><b>0</b><span>cadastros ou dados coletados</span></div>
+        <div><b>{anos.min} a {anos.max}</b><span>anos, com adulto por perto</span></div>
+        <div><b>0</b><span>cadastros para assistir</span></div>
       </div>
     </section>
 
-    <section class="secao" id="historias">
+    <Necessidades />
+
+    <section class="secao papel" id="historias">
       <div class="envolve">
         <div class="cabeca">
           <div>
             <span class="olho">Histórias para alongar</span>
-            <h2>Escolha pelo que seu filho precisa agora</h2>
+            <h2>Escolha pelo momento e pela idade</h2>
             <p class="lead">Cada história trabalha uma parte do corpo e um jeito de estar: mais calmo, mais firme, mais solto.</p>
           </div>
         </div>
-        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por objetivo">
-          {objetivos.map(o => <button class="filtro" aria-pressed={o === TODAS ? 'true' : 'false'} data-obj={o}>{o}</button>)}
+        <div class="filtros-linhas">
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por necessidade">
+            <span class="filtros-rotulo">Precisa de quê?</span>
+            {objetivos.map(o => <button class="filtro" aria-pressed={o === TODAS ? 'true' : 'false'} data-obj={o}>{o}</button>)}
+          </div>
+          <div class="filtros" id="filtros-idade" role="group" aria-label="Filtrar por idade">
+            <span class="filtros-rotulo">Idade</span>
+            <button class="filtro" aria-pressed="true" data-idade={TODAS}>Todas</button>
+            {IDADES.map(i => <button class="filtro" aria-pressed="false" data-idade={i}>{rotuloIdade(i)}</button>)}
+          </div>
         </div>
         <div class="grade" id="grade-historias">
           {historias.map(v => <CardVideo video={v} />)}
-          <p class="vazio-filtro oculto" id="vazio">Nenhuma história com essa etiqueta ainda.</p>
+          <p class="vazio-filtro oculto" id="vazio">Ainda não há história com essa combinação. <button class="link" id="limpar-filtros">Ver todas</button></p>
         </div>
       </div>
     </section>
 
-    <section class="secao papel" id="porque">
+    <section class="secao" id="porque">
       <div class="envolve">
         <span class="olho">Por que funciona</span>
         <h2>Criança pequena não faz série de exercícios. Ela entra numa história.</h2>
@@ -95,6 +114,8 @@ if (import.meta.env.PROD && pendentes.length) {
         </div>
       </div>
     </section>
+
+    <FormGuia />
 
     <section class="secao" id="desafios">
       <div class="envolve">
@@ -122,24 +143,13 @@ if (import.meta.env.PROD && pendentes.length) {
       </div>
     </section>
 
-    <section class="secao" id="professora">
-      <div class="envolve professora">
-        <div class="foto"><img src={capa('rFX-Vw-cbz4', 'maxresdefault')} alt="A professora do Flex Família alongando num tapete azul, ao ar livre" /></div>
-        <div>
-          <span class="olho">Quem conduz as histórias</span>
-          <h2>A professora do Flex Família</h2>
-          <p class="lead">Ela junta alongamento e contação de histórias para que as crianças se movimentem brincando, com movimentos pensados para cada idade.</p>
-          <blockquote>"Flexibilidade para a família toda."</blockquote>
-          <div class="inscrever">
-            <a class="bt bt-primario" href={CANAL_INSCREVER} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#b5543a"/></svg>Inscreva-se no canal</a>
-            <small>Novas histórias chegam primeiro no YouTube.</small>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Fundadora />
+
+    <Depoimentos />
   </main>
   <Rodape />
   <PlayerSobreposto />
+  <Mascote />
   <script>
     import { iniciarSite } from '../scripts/site';
     iniciarSite();

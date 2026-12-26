@@ -5,3 +5,8 @@ export const listarObjetivos = (videos: { objetivos: string[] }[]) =>
 
 export const combina = (objetivos: string[], filtro: string) =>
   filtro === TODAS || objetivos.includes(filtro);
+
+export type Filtros = { necessidade: string; idade: string };
+
+export const combinaFiltros = (v: { objetivos: string[]; idades: readonly string[] }, f: Filtros) =>
+  combina(v.objetivos, f.necessidade) && (f.idade === TODAS || v.idades.includes(f.idade));
