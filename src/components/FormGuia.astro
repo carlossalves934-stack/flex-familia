@@ -1,0 +1,55 @@
+---
+import { GUIA_PDF, GUIA_TITULO, IDADES_LEAD, PERFIS } from '../lib/lead';
+import { svgMascote } from '../lib/mascote';
+interface Props { perfil?: 'familia' | 'professor'; id?: string }
+const { perfil, id = 'guia' } = Astro.props;
+const capaGuia = svgMascote();
+---
+<section class="secao guia" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="envolve">
+    <div class="guia-caixa revela">
+      <div class="guia-capa" aria-hidden="true">
+        <div class="folha-pdf f3"></div><div class="folha-pdf f2"></div>
+        <div class="folha-pdf f1">
+          <span class="selo-pdf">PDF grátis</span>
+          <div class="bento" set:html={capaGuia}></div>
+          <b>{GUIA_TITULO}</b>
+          <small>para fazer em casa ou na escola</small>
+        </div>
+      </div>
+      <div class="guia-texto">
+        <span class="olho">Guia grátis para imprimir</span>
+        <h2 id={`${id}-titulo`}>{GUIA_TITULO}, um em cada página</h2>
+        <p class="lead">Cada alongamento vem com a cena da história, o passo a passo e o vídeo para assistir junto. Cole na geladeira ou leve para a sala.</p>
+        <form class="form-guia" novalidate data-pdf={GUIA_PDF}>
+          <label class="campo">
+            <span>Seu e-mail</span>
+            <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com" required />
+            <em class="erro" data-erro="email"></em>
+          </label>
+          <fieldset class="campo">
+            <legend>Idade da criança</legend>
+            <div class="opcoes">
+              {IDADES_LEAD.map(i => <label class="opcao"><input type="radio" name="idade" value={i} required /><span>{i.replace('-', '–')} anos</span></label>)}
+            </div>
+            <em class="erro" data-erro="idade"></em>
+          </fieldset>
+          <fieldset class="campo">
+            <legend>Você é</legend>
+            <div class="opcoes">
+              {PERFIS.map(p => <label class="opcao"><input type="radio" name="perfil" value={p.valor} checked={p.valor === perfil} required /><span>{p.rotulo}</span></label>)}
+            </div>
+            <em class="erro" data-erro="perfil"></em>
+          </fieldset>
+          <label class="aceite"><input type="checkbox" name="novidades" /><span>Quero receber novas histórias por e-mail. Dá para sair quando quiser.</span></label>
+          <button class="bt bt-primario" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar o guia grátis</button>
+          <p class="miudo">Usamos seu e-mail só para o que você escolheu acima. Nada de spam.</p>
+        </form>
+        <div class="guia-pronto oculto" role="status" tabindex="-1">
+          <h3>Pronto! Seu guia está baixando.</h3>
+          <p>Se o download não começar, <a href={GUIA_PDF} download>clique aqui para baixar</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

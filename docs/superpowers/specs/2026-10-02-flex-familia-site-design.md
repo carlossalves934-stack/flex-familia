@@ -106,4 +106,19 @@ Uma página indexável por vídeo (título, player, benefícios, etiquetas, outr
 
 ## 7. Fora do escopo agora
 
-Contas/login, vendas e pagamentos, área de professores/escolas, versão em inglês, gravações de voz da professora (preparado, não feito), domínio próprio e deploy (feito depois, com o usuário).
+Contas/login, vendas e pagamentos, versão em inglês, gravações de voz da professora (preparado, não feito), domínio próprio e deploy (feito depois, com o usuário).
+
+## 8. Adendo (26/12/2026): conversão, inspirada nos melhores sites do nicho
+
+A área de professores saiu do "fora do escopo". Este adendo substitui o que conflitar com as seções acima.
+
+1. **Uma mensagem, um botão.** A abertura fala com a mãe ou o pai e tem um único botão ("Escolher uma história"). A professora tem uma página própria, `/professores`, no menu. Essa página traz vantagens, sequências prontas com o tempo total somado (`SEQUENCIAS`), um passo a passo para a sala e o formulário com "professor" já marcado.
+2. **PDF grátis três vezes.** O convite aparece em três lugares: um aviso fino no topo (que pode ser fechado e é lembrado no aparelho), uma faixa com o formulário no meio da página e o rodapé. O guia de 7 páginas está em `public/guia-flex-familia.pdf` e é gerado com `npm run guia`.
+3. **Formulário curto.** Pede e-mail, idade da criança (3–4, 5–6, 7–8) e perfil (família ou professor). Tem também um aceite opcional para novidades. A validação fica em `src/lib/lead.ts`. Sem `ENDERECO_LEAD`, nada é enviado e o PDF é entregue direto. A regra de "não coletar dados" passa a ser: só coletar o que a pessoa enviar de propósito nesse formulário, e só depois de configurado o serviço.
+4. **Vídeos por necessidade.** Três cartões grandes (Acalmar, Hora de dormir, Energia), cada um com o número de histórias e a faixa de minutos. Ao clicar, o filtro é aplicado e a página desce até as histórias. Os objetivos "Antes de dormir" e "Gastar energia" foram renomeados.
+5. **Filtro por idade.** O campo `idades` entrou no catálogo, ainda como rascunho para a professora revisar. Ele se combina com o filtro de necessidade (`combinaFiltros`). O público do site passa a ser de 3 a 8 anos; o Modo Criança continua pensado para 3 a 6.
+6. **Bloco da fundadora.** Foto, credenciais conhecidas e um bilhete escrito à mão (fonte Caveat) com assinatura. Tudo fica em `src/data/professora.ts`, como rascunho até a aprovação.
+7. **Depoimentos com foto ou vídeo.** O componente é guiado por dados, com até 3 famílias e 3 professores. **Nada é inventado:** com a lista vazia, aparece um convite.
+8. **Mascote fixo.** O Bento, um gato que se alonga, desenhado em SVG. No site, fica num canto e leva ao Modo Criança, com um balão de fala. No Modo Criança, fica no topo do livro. Também aparece no guia em PDF.
+
+Além disso, as seções aparecem com uma animação ao rolar. Sem JavaScript, ou com movimento reduzido, tudo fica visível de uma vez.

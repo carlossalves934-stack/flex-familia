@@ -1,0 +1,52 @@
+---
+import { CANAL } from '../data/videos';
+import { DEPOIMENTOS, separarDepoimentos, type Depoimento } from '../data/depoimentos';
+const { familias, professores } = separarDepoimentos(DEPOIMENTOS);
+const grupos = [
+  { titulo: 'Famílias', lista: familias },
+  { titulo: 'Professores', lista: professores },
+].filter(g => g.lista.length);
+const iniciais = (d: Depoimento) => d.nome.replace(/^Prof\.?\s*/i, '').slice(0, 1).toUpperCase();
+---
+<section class="secao papel" id="depoimentos" aria-labelledby="dep-titulo">
+  <div class="envolve">
+    <div class="cabeca revela">
+      <div>
+        <span class="olho">Quem já faz em casa e na escola</span>
+        <h2 id="dep-titulo">{grupos.length ? 'O que dizem as famílias e os professores' : 'Sua história pode estar aqui'}</h2>
+      </div>
+    </div>
+    {grupos.length ? grupos.map(g => (
+      <div class="dep-grupo">
+        <h3 class="dep-rotulo">{g.titulo}</h3>
+        <div class="dep-grade">
+          {g.lista.map((d, i) => (
+            <figure class="dep revela" style={`--atraso:${i * 90}ms`}>
+              {d.video && (
+                <a class="dep-video" href={`https://www.youtube.com/watch?v=${d.video}`} target="_blank" rel="noopener" aria-label={`Ver o depoimento de ${d.nome} em vídeo`}>
+                  <img src={`https://i.ytimg.com/vi/${d.video}/hqdefault.jpg`} alt="" loading="lazy" />
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+                </a>
+              )}
+              <blockquote>“{d.texto}”</blockquote>
+              <figcaption>
+                {d.foto ? <img class="dep-foto" src={d.foto} alt="" loading="lazy" /> : <span class="dep-foto dep-ini" aria-hidden="true">{iniciais(d)}</span>}
+                <span><b>{d.nome}</b><small>{d.detalhe}</small></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )) : (
+      <div class="dep-convite revela">
+        <div class="dep-vagas" aria-hidden="true">
+          {['familia', 'familia', 'familia', 'professor', 'professor', 'professor'].map((p, i) => <span class={`vaga vaga-${p}`} style={`--i:${i}`}></span>)}
+        </div>
+        <div>
+          <p class="lead">Ainda estamos reunindo os primeiros relatos de mães, pais e professores. Fez uma história com seu filho ou com a turma? Conte como foi nos comentários do canal: os relatos autorizados vão aparecer aqui, com foto ou vídeo.</p>
+          <a class="bt bt-escuro" href={CANAL} target="_blank" rel="noopener">Contar como foi no canal</a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

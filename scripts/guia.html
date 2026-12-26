@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>5 alongamentos com histórias · Flex Família</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;font-family:'Nunito',sans-serif;color:#3a2e22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pg{width:210mm;height:297mm;padding:18mm 18mm 16mm;position:relative;overflow:hidden;page-break-after:always;background:#fbf6ec;display:flex;flex-direction:column}
+  .pg:last-child{page-break-after:auto}
+  .olho{font-size:10pt;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#b5543a}
+  h1{font-size:44pt;line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:6mm 0 0}
+  h1 em{color:#b5543a;font-style:italic}
+  h2{font-size:30pt;line-height:1.05;font-weight:900;margin:3mm 0 0;letter-spacing:-.01em}
+  p{font-size:12.5pt;line-height:1.5;margin:0}
+  .rodape{margin-top:auto;display:flex;justify-content:space-between;font-size:9.5pt;color:#76624c;font-weight:700;border-top:1px solid #e7d8bd;padding-top:4mm}
+  /* capa */
+  .capa{background:#f6ecd9}
+  .capa .bento{width:115mm;margin:10mm auto 0}
+  .capa .sub{font-size:15pt;color:#76624c;margin-top:6mm;max-width:150mm}
+  .capa .lista{display:flex;flex-wrap:wrap;gap:3mm;margin-top:10mm}
+  .capa .lista span{background:#fff;border:1px solid #e7d8bd;border-radius:99px;padding:2mm 5mm;font-weight:800;font-size:11pt}
+  .capa .bola{position:absolute;border-radius:50%;opacity:.5}
+  /* alongamento */
+  .num{position:absolute;top:14mm;right:18mm;width:22mm;height:22mm;border-radius:50%;display:grid;place-items:center;font-size:24pt;font-weight:900;color:#fff}
+  .cena{margin-top:7mm;background:#fff;border-radius:6mm;padding:7mm 8mm;border-left:2mm solid var(--c)}
+  .cena p{font-family:'Caveat',cursive;font-size:21pt;line-height:1.25;color:#3b3a5e}
+  .grade{display:grid;grid-template-columns:1.25fr 1fr;gap:9mm;margin-top:8mm}
+  ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:4.5mm}
+  ol li{counter-increment:p;display:grid;grid-template-columns:10mm 1fr;gap:3mm;font-size:12.5pt;line-height:1.45}
+  ol li::before{content:counter(p);width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
+  .lado{display:grid;gap:5mm;align-content:start}
+  .caixa{background:#fff;border-radius:5mm;padding:5mm 6mm;border:1px solid #e7d8bd}
+  .caixa b{display:block;font-size:10pt;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:1.5mm}
+  .caixa p{font-size:11.5pt}
+  .video{display:block;border-radius:4mm;overflow:hidden;aspect-ratio:16/9;background:#e7d8bd}
+  .video img{width:100%;height:100%;object-fit:cover;transform:scale(1.34)}
+  .url{font-weight:800;font-size:11pt;word-break:break-all}
+  .marcar{display:flex;gap:3mm;margin-top:2mm}
+  .marcar i{width:9mm;height:9mm;border:.6mm solid var(--c);border-radius:2mm}
+  /* adulto */
+  .dicas{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:9mm}
+  .dica{background:#fff;border-radius:5mm;padding:6mm;border:1px solid #e7d8bd}
+  .dica b{font-size:14pt;display:block;margin-bottom:1.5mm}
+  .dica p{font-size:11.5pt;color:#5a4a3a}
+  .assin{font-family:'Caveat',cursive;font-size:30pt;color:#b5543a;margin-top:8mm}
+</style>
+</head>
+<body>
+
+<section class="pg capa">
+  <span class="bola" style="width:120mm;height:120mm;background:#f3dcd3;right:-40mm;top:-30mm"></span>
+  <span class="bola" style="width:80mm;height:80mm;background:#dde7e4;left:-30mm;bottom:40mm"></span>
+  <div style="position:relative">
+    <span class="olho">Flex Família · guia grátis para imprimir</span>
+    <h1>5 alongamentos <em>com histórias</em></h1>
+    <p class="sub">Para fazer em casa ou na escola com crianças de 3 a 8 anos. Cada página tem a cena da história, o passo a passo e o vídeo para assistir junto.</p>
+    <div class="lista"><span>A Baleia</span><span>A Tartaruga</span><span>O Cachorro</span><span>A Torre do Castelo</span><span>A Chuva</span></div>
+  </div>
+  <svg class="bento" viewBox="0 0 120 120" aria-hidden="true">{{MASCOTE}}</svg>
+  <div class="rodape"><span>youtube.com/@flexfamiliaonline</span><span>Com o Bento, o gato que se alonga</span></div>
+</section>
+
+<section class="pg" style="--c:#3f8fb0">
+  <span class="num" style="background:#3f8fb0">1</span>
+  <span class="olho">Lateral do corpo · acalma</span>
+  <h2>A Baleia</h2>
+  <div class="cena"><p>“A baleia nada bem devagar no fundo do mar… e, de repente, solta um esguicho lá no alto!”</p></div>
+  <div class="grade">
+    <ol>
+      <li>Sente no chão com as pernas cruzadas e as costas bem retinhas.</li>
+      <li>Junte as mãos e estique os braços para o alto: é o esguicho da baleia.</li>
+      <li>Incline o corpo devagar para um lado, como uma onda. Respire fundo pelo nariz.</li>
+      <li>Volte para o meio e incline para o outro lado.</li>
+      <li>Faça 3 vezes para cada lado, sempre devagar.</li>
+    </ol>
+    <div class="lado">
+      <div class="caixa"><b>O que trabalha</b><p>Alonga a lateral do corpo e a coluna. A respiração lenta ajuda a acalmar.</p></div>
+      <div class="caixa"><b>Assista junto</b><span class="video"><img src="https://i.ytimg.com/vi/EH-uvdTY2bs/hqdefault.jpg" alt=""></span><p class="url" style="margin-top:2mm">youtu.be/EH-uvdTY2bs</p></div>
+      <div class="caixa"><b>Já fizemos</b><div class="marcar"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Flex Família · 5 alongamentos com histórias</span><span>1 de 5</span></div>
+</section>
+
+<section class="pg" style="--c:#5f7d77">
+  <span class="num" style="background:#5f7d77">2</span>
+  <span class="olho">Pernas · calma e paciência</span>
+  <h2>A Tartaruga</h2>
+  <div class="cena"><p>“A lebre saiu correndo… mas a tartaruga foi devagarinho, sem pressa nenhuma, e chegou lá!”</p></div>
+  <div class="grade">
+    <ol>
+      <li>Sente no chão com as pernas esticadas para a frente, juntinhas.</li>
+      <li>Coloque as mãos nos joelhos: é o casco da tartaruga.</li>
+      <li>Deslize as mãos pelas pernas, bem devagar, até onde for confortável.</li>
+      <li>Fique ali contando até 5, respirando com calma. Nada de puxar.</li>
+      <li>Volte devagar e repita 3 vezes.</li>
+    </ol>
+    <div class="lado">
+      <div class="caixa"><b>O que trabalha</b><p>Alonga a parte de trás das pernas e ensina a fazer no próprio ritmo.</p></div>
+      <div class="caixa"><b>Assista junto</b><span class="video"><img src="https://i.ytimg.com/vi/MCIFwfr5iyg/hqdefault.jpg" alt=""></span><p class="url" style="margin-top:2mm">youtu.be/MCIFwfr5iyg</p></div>
+      <div class="caixa"><b>Já fizemos</b><div class="marcar"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Flex Família · 5 alongamentos com histórias</span><span>2 de 5</span></div>
+</section>
+
+<section class="pg" style="--c:#b5543a">
+  <span class="num" style="background:#b5543a">3</span>
+  <span class="olho">Coluna · coordenação</span>
+  <h2>O Cachorro</h2>
+  <div class="cena"><p>“O cachorro encontrou seu osso! Ele fica bravo quando alguém chega perto… e feliz quando pode brincar.”</p></div>
+  <div class="grade">
+    <ol>
+      <li>Fique de quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.</li>
+      <li>Cachorro bravo: arredonde as costas para cima e olhe para a barriga.</li>
+      <li>Cachorro feliz: afunde a barriga devagar e olhe para a frente, “abanando o rabo”.</li>
+      <li>Troque entre bravo e feliz bem devagar, junto com a respiração.</li>
+      <li>Faça 5 vezes cada um.</li>
+    </ol>
+    <div class="lado">
+      <div class="caixa"><b>O que trabalha</b><p>Movimenta a coluna inteira e trabalha coordenação e equilíbrio.</p></div>
+      <div class="caixa"><b>Assista junto</b><span class="video"><img src="https://i.ytimg.com/vi/rFX-Vw-cbz4/hqdefault.jpg" alt=""></span><p class="url" style="margin-top:2mm">youtu.be/rFX-Vw-cbz4</p></div>
+      <div class="caixa"><b>Já fizemos</b><div class="marcar"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Flex Família · 5 alongamentos com histórias</span><span>3 de 5</span></div>
+</section>
+
+<section class="pg" style="--c:#a97c25">
+  <span class="num" style="background:#a97c25">4</span>
+  <span class="olho">Equilíbrio · força nas pernas</span>
+  <h2>A Torre do Castelo</h2>
+  <div class="cena"><p>“A Val subiu até a torre mais alta do castelo. Lá de cima, dava para ver o reino inteiro!”</p></div>
+  <div class="grade">
+    <ol>
+      <li>Fique em pé, com os pés juntinhos, olhando um ponto fixo à frente.</li>
+      <li>Tire um pé do chão e apoie no tornozelo ou na canela da outra perna.</li>
+      <li>Junte as mãos no peito e, se quiser, suba os braços: é a torre.</li>
+      <li>Conte até 5 sem cair. Se balançar, tudo bem: é o vento lá no alto!</li>
+      <li>Troque de perna. Perto de uma parede fica mais fácil.</li>
+    </ol>
+    <div class="lado">
+      <div class="caixa"><b>O que trabalha</b><p>Equilíbrio, concentração e força nas pernas. Ajuda na postura.</p></div>
+      <div class="caixa"><b>Assista junto</b><span class="video"><img src="https://i.ytimg.com/vi/FhwKmpQJ7OQ/hqdefault.jpg" alt=""></span><p class="url" style="margin-top:2mm">youtu.be/FhwKmpQJ7OQ</p></div>
+      <div class="caixa"><b>Já fizemos</b><div class="marcar"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Flex Família · 5 alongamentos com histórias</span><span>4 de 5</span></div>
+</section>
+
+<section class="pg" style="--c:#4b5d8a">
+  <span class="num" style="background:#4b5d8a">5</span>
+  <span class="olho">Braços e ombros · pausa rápida</span>
+  <h2>A Chuva</h2>
+  <div class="cena"><p>“Plim, plim, plim… a chuva cai devagarinho, molha a terra, e as plantinhas crescem até o céu.”</p></div>
+  <div class="grade">
+    <ol>
+      <li>Fique em pé e estique os braços bem alto, mexendo os dedos: são as nuvens.</li>
+      <li>Desça os dedos devagar pela frente do corpo, como pingos de chuva.</li>
+      <li>Dobre os joelhos e chegue perto do chão: a chuva molhou a terra.</li>
+      <li>Suba bem devagar, como uma plantinha crescendo, até esticar os braços de novo.</li>
+      <li>Repita 3 vezes. Na última, cresça na ponta dos pés.</li>
+    </ol>
+    <div class="lado">
+      <div class="caixa"><b>O que trabalha</b><p>Alonga braços, ombros e costas. Curtinho: cabe em qualquer pausa.</p></div>
+      <div class="caixa"><b>Assista junto</b><span class="video"><img src="https://i.ytimg.com/vi/XnkesburZt8/hqdefault.jpg" alt=""></span><p class="url" style="margin-top:2mm">youtu.be/XnkesburZt8</p></div>
+      <div class="caixa"><b>Já fizemos</b><div class="marcar"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Flex Família · 5 alongamentos com histórias</span><span>5 de 5</span></div>
+</section>
+
+<section class="pg" style="background:#f6ecd9">
+  <span class="olho">Para o adulto</span>
+  <h2>Como aproveitar melhor</h2>
+  <div class="dicas">
+    <div class="dica"><b>Alongar não dói</b><p>Vá só até onde for confortável. Se a criança reclamar de dor, pare e volte devagar.</p></div>
+    <div class="dica"><b>A história vem primeiro</b><p>Conte a cena antes do movimento. A criança se alonga porque quer viver a história.</p></div>
+    <div class="dica"><b>Faça junto</b><p>Criança pequena imita. Quando o adulto faz, ela faz também, e o momento vira de vocês.</p></div>
+    <div class="dica"><b>Devagar e respirando</b><p>Movimentos lentos e respiração pelo nariz. Nada de pressa nem de competição.</p></div>
+    <div class="dica"><b>Espaço livre</b><p>Roupa confortável, chão sem obstáculos e um braço de distância entre as crianças.</p></div>
+    <div class="dica"><b>Elogie o esforço</b><p>Cada corpo tem seu ritmo. Comemore a tentativa, não até onde a mão chegou.</p></div>
+  </div>
+  <p style="margin-top:10mm;font-size:13pt">Quer mais? Todas as histórias estão de graça no canal, e o Modo Criança do site guarda os adesivos que seu filho ganha a cada vídeo.</p>
+  <p class="assin">Com carinho, Nathalia</p>
+  <div class="rodape"><span>youtube.com/@flexfamiliaonline</span><span>Flex Família</span></div>
+</section>
+
+</body>
+</html>

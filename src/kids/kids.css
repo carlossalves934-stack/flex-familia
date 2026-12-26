@@ -179,3 +179,10 @@ button:focus-visible,a:focus-visible{outline:4px dashed var(--terracota);outline
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Bento, o mascote, acompanha a criança no topo do livro */
+.barra .espaco{display:flex;justify-content:center;align-items:center;min-width:0}
+.mascote-kids{width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px);display:block;animation:bento 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.mascote-kids svg{width:100%;height:100%}
+@keyframes bento{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.mascote-kids{animation:none}}

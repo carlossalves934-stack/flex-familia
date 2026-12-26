@@ -1,0 +1,7 @@
+---
+import { NOME_MASCOTE, svgMascote } from '../lib/mascote';
+---
+<a class="mascote" id="mascote" href="/crianca" aria-label={`${NOME_MASCOTE}, o gato que se alonga: abrir o Modo Criança`}>
+  <span class="balao" id="mascote-balao">Oi! Eu sou o {NOME_MASCOTE}. <b>Vamos alongar?</b></span>
+  <span class="bento" set:html={svgMascote()}></span>
+</a>

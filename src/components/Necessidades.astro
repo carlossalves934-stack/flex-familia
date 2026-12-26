@@ -1,0 +1,35 @@
+---
+import { NECESSIDADES, historias, segundos, capa } from '../data/videos';
+const ICONES: Record<string, string> = {
+  'Acalmar': '<path d="M5 18c3-3 6-3 9 0s6 3 9 0M5 12c3-3 6-3 9 0s6 3 9 0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+  'Hora de dormir': '<path d="M20 15.5A8.5 8.5 0 0 1 10.5 6a8.5 8.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 4l.8 1.7 1.7.8-1.7.8L17 9l-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor"/>',
+  'Energia': '<path d="M14 3L5 14h6l-1 9 9-12h-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+};
+const cards = NECESSIDADES.map(n => {
+  const lista = historias.filter(h => h.objetivos.includes(n.nome));
+  const mins = lista.map(h => Math.round(segundos(h.duracao) / 60));
+  return { ...n, lista, de: Math.min(...mins), ate: Math.max(...mins) };
+});
+---
+<section class="secao necessidades" id="necessidades" aria-labelledby="nec-titulo">
+  <div class="envolve">
+    <div class="cabeca revela">
+      <div>
+        <span class="olho">Do que vocês precisam agora?</span>
+        <h2 id="nec-titulo">Um vídeo para cada momento do dia</h2>
+      </div>
+    </div>
+    <div class="nec-grade">
+      {cards.map((c, i) => (
+        <a class={`nec revela nec-${i}`} href="#historias" data-necessidade={c.nome} style={`--atraso:${i * 90}ms`}>
+          <span class="nec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONES[c.nome]} /></span>
+          <span class="nec-capas" aria-hidden="true">{c.lista.slice(0, 3).map(h => <img src={capa(h.id)} alt="" loading="lazy" />)}</span>
+          <b>{c.nome}</b>
+          <span class="nec-frase">{c.frase}</span>
+          <span class="nec-meta"><span>{c.lista.length} {c.lista.length === 1 ? 'história' : 'histórias'}</span><span>{c.de === c.ate ? `${c.de} min` : `${c.de} a ${c.ate} min`}</span></span>
+          <span class="nec-ir">Ver vídeos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

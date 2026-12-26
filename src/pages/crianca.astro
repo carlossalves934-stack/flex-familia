@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../kids/kids.css';
+import { NOME_MASCOTE, svgMascote } from '../lib/mascote';
 ---
 <Base titulo="Modo Criança · Flex Família" descricao="Histórias para alongar: escolha um personagem, assista e ganhe adesivos." fontes="family=Gaegu:wght@400;700&family=Nunito:wght@400;600;800">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,7 +21,7 @@ import '../kids/kids.css';
       <button class="bt-icone oculto" id="bt-casa" aria-label="Voltar para o livro"></button>
       <button class="bt-icone" id="bt-album" aria-label="Meu álbum de adesivos"></button>
       <button class="bt-icone destaque" id="bt-familia" aria-label="Modo Família"></button>
-      <div class="espaco"></div>
+      <div class="espaco"><span class="mascote-kids" title={NOME_MASCOTE} set:html={svgMascote(true)}></span></div>
       <button class="bt-icone" id="bt-som" aria-label="Som ligado ou desligado"></button>
       <button class="bt-icone bt-pais" id="bt-pais" aria-label="Área dos adultos"></button>
     </header>
